@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite India IT Services | Technology. Workforce. Execution.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a1628;
+            --navy-light: #0d1f3d;
+            --blue: #001f60;
+            --orange: #ff8c00;
+            --gold: #ffb700;
+            --green: #adff2f;
+            --light: #f4f6f8;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .d1 { transition-delay: 0.1s; }
+        .d2 { transition-delay: 0.2s; }
+        .d3 { transition-delay: 0.3s; }
+        .d4 { transition-delay: 0.4s; }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 14px 32px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .logo { max-width: 300px; height: auto; max-height: 80px; object-fit: contain; transform: scaleX(1.12); }
+        .header-bar {
+            flex: 1;
+            height: 4px;
+            background: linear-gradient(90deg, var(--orange), var(--gold), transparent);
+            border-radius: 2px;
+            max-width: 600px;
+        }
+
+        /* Hero */
+        .hero {
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-inner {
+            width: 100%;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-text {
+            position: absolute;
+            top: 18px;
+            left: 60px;
+            z-index: 20;
+            width: 90%;
+            max-width: 420px;
+            text-align: left;
+        }
+        .hero-text h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin: 0 0 8px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        }
+        .hero-text .line1 {
+            color: #FFFFFF;
+            -webkit-text-fill-color: #FFFFFF;
+        }
+        .hero-text .line2 {
+            color: #ff8c00;
+            -webkit-text-fill-color: #ff8c00;
+        }
+        .hero-text .line3 {
+            color: #c8e600;
+            -webkit-text-fill-color: #c8e600;
+        }
+        .hero-text p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            font-weight: 300;
+            margin: 0;
+            color: #FFFFFF;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+        }
+        .hero-line {
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--orange), var(--gold));
+            border-radius: 2px;
+            margin: 14px 0;
+            position: relative;
+        }
+        .hero-line::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: -4px;
+            width: 11px;
+            height: 11px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            background: var(--navy);
+        }
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+        }
+        .hero-btn span { color: var(--gold); }
+        @media (max-width: 768px) {
+            .hero-text { top: 14px; left: 14px; max-width: 320px; }
+            .hero-text h1 { font-size: 1.5rem; }
+            .hero-text p { font-size: 0.85rem; }
+            .hero-line { width: 160px; }
+        }
+        .hero-visual {
+            width: 100%;
+            max-height: 65vh;
+            display: block;
+            overflow: hidden;
+        }
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center 65%;
+        }
+        /* Stats Bar */
+        .stats-bar {
+            background: transparent;
+            padding: 0;
+            line-height: 0;
+            position: relative;
+            z-index: 10;
+            margin-top: -60px;
+        }
+        .stats-bar-inner {
+            max-width: 1140px;
+            margin: auto;
+            padding: 0 24px;
+        }
+
+
+        /* Container */
+        .container { max-width: 1140px; margin: auto; padding: 80px 24px; }
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--orange);
+            margin-top: 10px;
+            border-radius: 2px;
+        }
+        .section-sub {
+            color: #555;
+            font-size: 1.05rem;
+            margin-bottom: 36px;
+            max-width: 700px;
+            line-height: 1.7;
+        }
+
+        /* Profile */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        @media (max-width: 768px) { .profile-grid { grid-template-columns: 1fr; gap: 30px; } }
+
+        /* Services */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .service-card {
+            display: flex;
+            gap: 18px;
+            padding: 28px;
+            background: var(--white);
+            border-radius: 14px;
+            border: 1px solid #e8eaed;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,31,96,0.1);
+            border-color: var(--orange);
+        }
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+        .si-1 { background: linear-gradient(135deg, #e65100, #ff8c00); }
+        .si-2 { background: linear-gradient(135deg, #00796b, #26a69a); }
+        .si-3 { background: linear-gradient(135deg, #5e35b1, #7e57c2); }
+        .si-4 { background: linear-gradient(135deg, #c62828, #ef5350); }
+        .si-5 { background: linear-gradient(135deg, #1565c0, #42a5f5); }
+        .service-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--navy);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+        .service-card p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #e8eaed;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,31,96,0.1);
+        }
+        .project-img {
+            height: 180px;
+            background: linear-gradient(135deg, var(--blue), #004a99);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-img::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 12px);
+        }
+        .project-body { padding: 24px; }
+        .project-body h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+        .project-body p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+        .project-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--navy), var(--blue));
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .client-logo {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+            margin-top: 12px;
+            display: block;
+        }
+        /* Clients */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+        .client-card {
+            background: var(--white);
+            border: 1px solid #e8eaed;
+            border-radius: 14px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+        .client-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,31,96,0.1);
+            border-color: var(--orange);
+        }
+        .client-card img {
+            max-height: 70px;
+            width: auto;
+            object-fit: contain;
+            margin-bottom: 16px;
+        }
+        .client-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        /* Financial Growth */
+        .growth-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+            color: var(--white);
+            padding: 60px 40px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .growth-section h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .growth-section .sub { opacity: 0.8; font-size: 0.95rem; margin-bottom: 36px; }
+        .chart-wrap {
+            display: flex;
+            align-items: flex-end;
+            gap: 24px;
+            height: 200px;
+            max-width: 500px;
+        }
+        .bar-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .bar {
+            width: 100%;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        .bar:hover { filter: brightness(1.15); }
+        .bar-val {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .b1 { height: 30px; background: linear-gradient(180deg, #ffcc80, var(--orange)); }
+        .b2 { height: 110px; background: linear-gradient(180deg, var(--gold), var(--orange)); }
+        .b3 { height: 180px; background: linear-gradient(180deg, var(--green), #7cb342); }
+        .bar-label { font-size: 0.85rem; opacity: 0.8; }
+        .bar-amt { font-size: 0.95rem; font-weight: 700; }
+
+        /* Products */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 28px 22px;
+            text-align: center;
+            border: 1px solid #e8eaed;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,31,96,0.1);
+            border-color: var(--orange);
+        }
+        .product-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--white);
+        }
+        .pi-1 { background: linear-gradient(135deg, #e65100, #ff8c00); }
+        .pi-2 { background: linear-gradient(135deg, #1565c0, #42a5f5); }
+        .pi-3 { background: linear-gradient(135deg, #c62828, #ef5350); }
+        .pi-4 { background: linear-gradient(135deg, #5e35b1, #7e57c2); }
+        .pi-5 { background: linear-gradient(135deg, #00796b, #26a69a); }
+        .product-card h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+        .product-card p {
+            font-size: 0.82rem;
+            color: #555;
+            line-height: 1.55;
+        }
+
+        /* Compliance */
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        .comp-item {
+            padding: 20px;
+        }
+        .comp-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--light), var(--white));
+            border: 2px solid #e0e0e0;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--blue);
+            transition: all 0.3s ease;
+        }
+        .comp-item:hover .comp-circle {
+            border-color: var(--orange);
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(0,31,96,0.1);
+        }
+        .comp-item strong {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+        .comp-item span {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 60px 24px;
+        }
+        .contact-inner {
+            max-width: 1140px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 40px;
+        }
+        .contact-col h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .contact-col h4 i { color: var(--gold); }
+        .contact-col p, .contact-col a {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            transition: color 0.2s;
+        }
+        .contact-col a:hover { color: var(--gold); }
+
+        /* Footer */
+        .footer {
+            background: #070f1a;
+            color: var(--white);
+            text-align: center;
+            padding: 40px 24px;
+        }
+        .footer-tagline {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--orange), var(--gold), var(--orange));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 4s linear infinite;
+        }
+        @keyframes shine {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        .footer small {
+            display: block;
+            margin-top: 12px;
+            opacity: 0.5;
+            font-size: 0.85rem;
+        }
+
+        /* Divider */
+        .divider {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ddd, transparent);
+            margin: 60px 0;
+        }
+
+        /* Dark section helper */
+        .dark-section {
+            background: var(--light);
+            padding: 60px 24px;
+        }
+        .dark-section .container { padding: 0; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { padding: 70px 24px; }
+            .hero h1 { font-size: 2.2rem; }
+            .stats-bar-inner { grid-template-columns: repeat(2, 1fr); }
+            .chart-wrap { height: 160px; }
+            .container { padding: 50px 24px; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="Logo/Logo-1.png" alt="Infinite India IT Services" class="logo">
+    <div class="header-bar"></div>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-text reveal">
+            <h1><span class="line1">TECHNOLOGY.</span><br><span class="line2">WORKFORCE.</span><br><span class="line3">EXECUTION.</span></h1>
+            <p>Where Software Meets<br>Ground Execution</p>
+            <div class="hero-line"></div>
+            <div class="hero-btn">BUILDING <span>TOMORROW</span>, TOGETHER. <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i></div>
+        </div>
+        <div class="hero-visual reveal d2">
+            <img src="Hero%20Visuals.png" alt="Infinite India Technology Vision">
+        </div>
+    </div>
+</section>
+
+<section class="stats-bar">
+    <div class="stats-bar-inner">
+        <img src="Stats%20Bar.png" alt="Company Stats" style="width:100%; max-width:1140px; display:block; margin:auto;">
+    </div>
+</section>
+
+<div class="container">
+    <section id="profile" class="reveal">
+        <h2 class="section-title">Company Profile</h2>
+        <div class="profile-grid">
+            <div>
+                <p class="section-sub">
+                    Infinite India IT Services is a fast-growing technology and managed operations company delivering innovative, reliable and scalable solutions for government, public utilities, enterprises and institutions.
+                </p>
+                <p class="section-sub" style="margin-bottom:0">
+                    We combine technology, trained workforce and strong execution to create real impact. Founded by <strong>Pankaj David</strong>, we are a certified Micro Enterprise focused on high-stakes project execution.
+                </p>
+            </div>
+            <div class="reveal d1">
+                <div class="growth-section">
+                    <h3>Financial Growth</h3>
+                    <p class="sub">Consistent Growth. Strong Foundation.</p>
+                    <div class="chart-wrap">
+                        <div class="bar-group">
+                            <div class="bar b1"></div>
+                            <span class="bar-label">FY 2022-23</span>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar b2"></div>
+                            <span class="bar-label">FY 2023-24</span>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar b3"></div>
+                            <span class="bar-label">FY 2024-25</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <section id="services">
+        <h2 class="section-title reveal">Our Core Services</h2>
+        <div class="service-grid">
+            <div class="service-card reveal d1">
+                <div class="service-icon si-1"><i class="fas fa-server"></i></div>
+                <div>
+                    <h4>IT Infrastructure Management</h4>
+                    <p>End-to-end management of web & application servers ensuring 24x7 uptime, security, and optimal performance.</p>
+                </div>
+            </div>
+            <div class="service-card reveal d2">
+                <div class="service-icon si-2"><i class="fas fa-file-invoice-dollar"></i></div>
+                <div>
+                    <h4>Utility Billing Solutions</h4>
+                    <p>Spot billing, meter reading, consumer management and revenue collection systems with real-time integration.</p>
+                </div>
+            </div>
+            <div class="service-card reveal d3">
+                <div class="service-icon si-3"><i class="fas fa-mobile-alt"></i></div>
+                <div>
+                    <h4>Mobile Application Operations</h4>
+                    <p>Android & iOS app development, deployment and support for field operations and citizen services.</p>
+                </div>
+            </div>
+            <div class="service-card reveal d1">
+                <div class="service-icon si-4"><i class="fas fa-user-friends"></i></div>
+                <div>
+                    <h4>Technical Manpower Solutions</h4>
+                    <p>Deployment of skilled technical staff, billing operators, field executives and IT support professionals.</p>
+                </div>
+            </div>
+            <div class="service-card reveal d2">
+                <div class="service-icon si-5"><i class="fas fa-cogs"></i></div>
+                <div>
+                    <h4>Digital Transformation Consulting</h4>
+                    <p>Process automation, workflow digitization, reporting dashboards and smart technology consulting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <section id="projects">
+        <h2 class="section-title reveal">Major Projects & Portfolio</h2>
+        <div class="project-grid">
+            <div class="project-card reveal d1">
+                <div class="project-img"><i class="fas fa-water"></i></div>
+                <div class="project-body">
+                    <h4>Panchkula Division Project</h4>
+                    <p>Running & maintenance of Web/App servers and spot billing across 25 stations.</p>
+                </div>
+            </div>
+            <div class="project-card reveal d2">
+                <div class="project-img"><i class="fas fa-tools"></i></div>
+                <div class="project-body">
+                    <h4>Infrastructure Maintenance Project</h4>
+                    <p>Management of water & sewerage billing systems for Sector 1-6 MDC and Sector 23-32.</p>
+                </div>
+            </div>
+            <div class="project-card reveal d3">
+                <div class="project-img"><i class="fas fa-map-marked-alt"></i></div>
+                <div class="project-body">
+                    <h4>Regional Billing Operations</h4>
+                    <p>Billing and meter reading operations in Karnal, Yamuna Nagar and Jagadhari. Consistent performance & timely delivery.</p>
+                    <span class="project-tag">OPERATIONAL EXCELLENCE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<section class="dark-section">
+    <div class="container">
+        <section id="products">
+            <h2 class="section-title reveal">Future Vision — Our Innovative Products</h2>
+            <div class="product-grid">
+                <div class="product-card reveal d1">
+                    <div class="product-icon pi-1"><i class="fas fa-utensils"></i></div>
+                    <h4>MenuOS</h4>
+                    <p>Smart Kitchen & Menu Management System for Restaurants & Cafeterias.</p>
+                    <a href="https://menuos.in" target="_blank" style="display:inline-block; margin-top:10px; color:var(--orange); font-size:0.85rem; font-weight:600; text-decoration:none;">Visit menuos.in →</a>
+                </div>
+                <div class="product-card reveal d2">
+                    <div class="product-icon pi-2"><i class="fas fa-flask"></i></div>
+                    <h4>SmartLab</h4>
+                    <p>AI Powered educational platform that helps teachers teach using Smart Lab Activities.</p>
+                    <a href="https://smart-lab-eta.vercel.app/" target="_blank" style="display:inline-block; margin-top:10px; color:var(--orange); font-size:0.85rem; font-weight:600; text-decoration:none;">Learn more →</a>
+                </div>
+                <div class="product-card reveal d3">
+                    <div class="product-icon pi-3"><i class="fas fa-heartbeat"></i></div>
+                    <h4>HealthBook</h4>
+                    <p>Integrated Healthcare Management System for Clinics & Hospitals.</p>
+                </div>
+                <div class="product-card reveal d1">
+                    <div class="product-icon pi-4"><i class="fas fa-brain"></i></div>
+                    <h4>AI Operations Tools</h4>
+                    <p>AI-powered analytics, automation & decision support systems.</p>
+                </div>
+                <div class="product-card reveal d2">
+                    <div class="product-icon pi-5"><i class="fas fa-robot"></i></div>
+                    <h4>Enterprise Automation</h4>
+                    <p>End-to-end workflow automation & business process digitization.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</section>
+
+<div class="container">
+    <section id="compliance" class="reveal">
+        <h2 class="section-title">Compliance & Certifications</h2>
+        <div class="compliance-grid">
+            <div class="comp-item reveal d1">
+                <div class="comp-circle"><i class="fas fa-file-signature"></i></div>
+                <strong>GST Registered</strong>
+            </div>
+            <div class="comp-item reveal d2">
+                <div class="comp-circle"><i class="fas fa-industry"></i></div>
+                <strong>MSME Registered</strong>
+            </div>
+            <div class="comp-item reveal d3">
+                <div class="comp-circle"><i class="fas fa-user-shield"></i></div>
+                <strong>EPFO Registered</strong>
+            </div>
+            <div class="comp-item reveal d1">
+                <div class="comp-circle"><i class="fas fa-hospital"></i></div>
+                <strong>ESIC Registered</strong>
+            </div>
+            <div class="comp-item reveal d2">
+                <div class="comp-circle"><i class="fas fa-landmark"></i></div>
+                <strong>Govt. Vendor Registered</strong>
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="contact-section">
+    <div class="contact-inner">
+        <div class="contact-col reveal">
+            <h4><i class="fas fa-map-marker-alt"></i> Head Office</h4>
+            <p>#13/155/2, M.C. Colony,<br>Sirsa, Haryana - 125055</p>
+        </div>
+        <div class="contact-col reveal d1">
+            <h4><i class="fas fa-building"></i> Branch Office</h4>
+            <p>Cabin No. 9, SCO 192,<br>Sector 16, Panchkula,<br>Haryana - 134109</p>
+        </div>
+        <div class="contact-col reveal d2">
+            <h4><i class="fas fa-phone-alt"></i> Contact Us</h4>
+            <a href="tel:+919812755120">+91 98127 55120</a>
+            <a href="mailto:pankajdavid@infiniteindia.net">pankajdavid@infiniteindia.net</a>
+            <a href="https://www.infiniteindia.net" target="_blank">www.infiniteindia.net</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer" style="padding:0; background:transparent;">
+    <img src="Footer.png" alt="Infinite India Footer" style="width:100%; display:block;">
+</footer>
+<div style="background:#070f1a; text-align:center; padding:16px;">
+    <small style="color:rgba(255,255,255,0.5); font-size:0.85rem;">Infinite India IT Services &copy; 2021. All rights reserved.</small>
+</div>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
