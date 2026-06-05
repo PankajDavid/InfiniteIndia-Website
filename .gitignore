@@ -1,0 +1,22 @@
+# Design source files
+*.docx
+*.doc
+*.psd
+*.ai
+*.fig
+*.xd
+*.sketch
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log

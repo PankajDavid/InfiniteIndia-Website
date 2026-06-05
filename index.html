@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Infinite India IT Services — Technology, Workforce & Execution. IT infrastructure, utility billing, mobile apps, manpower solutions and digital transformation for government and enterprises.">
     <title>Infinite India IT Services | Technology. Workforce. Execution.</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a1628'/><text x='16' y='24' font-size='18' text-anchor='middle' fill='%23ff8c00' font-family='Inter,sans-serif' font-weight='900'>II</text></svg>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -40,6 +42,16 @@
         .d2 { transition-delay: 0.2s; }
         .d3 { transition-delay: 0.3s; }
         .d4 { transition-delay: 0.4s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .footer-tagline { animation: none; }
+            html { scroll-behavior: auto; }
+        }
 
         /* Header */
         header {
@@ -144,8 +156,13 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin-top: 6px;
+            text-decoration: none;
+            cursor: pointer;
         }
+        .hero-btn:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); }
         .hero-btn span { color: var(--gold); }
+        .hero-btn i { font-size: 0.75rem; }
+
         @media (max-width: 768px) {
             .hero-text { top: 14px; left: 14px; max-width: 320px; }
             .hero-text h1 { font-size: 1.5rem; }
@@ -165,6 +182,7 @@
             object-fit: cover;
             object-position: center 65%;
         }
+
         /* Stats Bar */
         .stats-bar {
             background: transparent;
@@ -179,7 +197,12 @@
             margin: auto;
             padding: 0 24px;
         }
-
+        .stats-bar-img {
+            width: 100%;
+            max-width: 1140px;
+            display: block;
+            margin: auto;
+        }
 
         /* Container */
         .container { max-width: 1140px; margin: auto; padding: 80px 24px; }
@@ -207,6 +230,7 @@
             max-width: 700px;
             line-height: 1.7;
         }
+        .mb-0 { margin-bottom: 0; }
 
         /* Profile */
         .profile-grid {
@@ -332,6 +356,7 @@
             margin-top: 12px;
             display: block;
         }
+
         /* Clients */
         .clients-grid {
             display: grid;
@@ -464,6 +489,15 @@
             color: #555;
             line-height: 1.55;
         }
+        .product-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--orange);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .product-link:hover { text-decoration: underline; }
 
         /* Compliance */
         .compliance-grid {
@@ -543,31 +577,18 @@
 
         /* Footer */
         .footer {
+            padding: 0;
+            background: transparent;
+            line-height: 0;
+        }
+        .footer-img { width: 100%; display: block; }
+        .footer-copy {
             background: #070f1a;
-            color: var(--white);
             text-align: center;
-            padding: 40px 24px;
+            padding: 16px;
         }
-        .footer-tagline {
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, var(--orange), var(--gold), var(--orange));
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: shine 4s linear infinite;
-        }
-        @keyframes shine {
-            0% { background-position: 0% center; }
-            100% { background-position: 200% center; }
-        }
-        .footer small {
-            display: block;
-            margin-top: 12px;
-            opacity: 0.5;
+        .footer-copy small {
+            color: rgba(255,255,255,0.5);
             font-size: 0.85rem;
         }
 
@@ -586,7 +607,16 @@
         }
         .dark-section .container { padding: 0; }
 
-        /* Responsive */
+        /* Tablet breakpoint */
+        @media (max-width: 1024px) {
+            .profile-grid { gap: 40px; }
+            .chart-wrap { height: 180px; }
+            .service-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+            .product-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+            .hero-text { left: 40px; }
+        }
+
+        /* Mobile breakpoint */
         @media (max-width: 768px) {
             .hero { padding: 70px 24px; }
             .hero h1 { font-size: 2.2rem; }
@@ -610,7 +640,7 @@
             <h1><span class="line1">TECHNOLOGY.</span><br><span class="line2">WORKFORCE.</span><br><span class="line3">EXECUTION.</span></h1>
             <p>Where Software Meets<br>Ground Execution</p>
             <div class="hero-line"></div>
-            <div class="hero-btn">BUILDING <span>TOMORROW</span>, TOGETHER. <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i></div>
+            <a href="#services" class="hero-btn">BUILDING <span>TOMORROW</span>, TOGETHER. <i class="fas fa-arrow-right"></i></a>
         </div>
         <div class="hero-visual reveal d2">
             <img src="Hero%20Visuals.png" alt="Infinite India Technology Vision">
@@ -620,7 +650,7 @@
 
 <section class="stats-bar">
     <div class="stats-bar-inner">
-        <img src="Stats%20Bar.png" alt="Company Stats" style="width:100%; max-width:1140px; display:block; margin:auto;">
+        <img src="Stats%20Bar.png" alt="Company Stats" class="stats-bar-img" loading="lazy">
     </div>
 </section>
 
@@ -632,7 +662,7 @@
                 <p class="section-sub">
                     Infinite India IT Services is a fast-growing technology and managed operations company delivering innovative, reliable and scalable solutions for government, public utilities, enterprises and institutions.
                 </p>
-                <p class="section-sub" style="margin-bottom:0">
+                <p class="section-sub mb-0">
                     We combine technology, trained workforce and strong execution to create real impact. Founded by <strong>Pankaj David</strong>, we are a certified Micro Enterprise focused on high-stakes project execution.
                 </p>
             </div>
@@ -668,7 +698,7 @@
                 <div class="service-icon si-1"><i class="fas fa-server"></i></div>
                 <div>
                     <h4>IT Infrastructure Management</h4>
-                    <p>End-to-end management of web & application servers ensuring 24x7 uptime, security, and optimal performance.</p>
+                    <p>End-to-end management of web &amp; application servers ensuring 24x7 uptime, security, and optimal performance.</p>
                 </div>
             </div>
             <div class="service-card reveal d2">
@@ -682,7 +712,7 @@
                 <div class="service-icon si-3"><i class="fas fa-mobile-alt"></i></div>
                 <div>
                     <h4>Mobile Application Operations</h4>
-                    <p>Android & iOS app development, deployment and support for field operations and citizen services.</p>
+                    <p>Android &amp; iOS app development, deployment and support for field operations and citizen services.</p>
                 </div>
             </div>
             <div class="service-card reveal d1">
@@ -705,27 +735,27 @@
     <hr class="divider">
 
     <section id="projects">
-        <h2 class="section-title reveal">Major Projects & Portfolio</h2>
+        <h2 class="section-title reveal">Major Projects &amp; Portfolio</h2>
         <div class="project-grid">
             <div class="project-card reveal d1">
                 <div class="project-img"><i class="fas fa-water"></i></div>
                 <div class="project-body">
                     <h4>Panchkula Division Project</h4>
-                    <p>Running & maintenance of Web/App servers and spot billing across 25 stations.</p>
+                    <p>Running &amp; maintenance of Web/App servers and spot billing across 25 stations.</p>
                 </div>
             </div>
             <div class="project-card reveal d2">
                 <div class="project-img"><i class="fas fa-tools"></i></div>
                 <div class="project-body">
                     <h4>Infrastructure Maintenance Project</h4>
-                    <p>Management of water & sewerage billing systems for Sector 1-6 MDC and Sector 23-32.</p>
+                    <p>Management of water &amp; sewerage billing systems for Sector 1-6 MDC and Sector 23-32.</p>
                 </div>
             </div>
             <div class="project-card reveal d3">
                 <div class="project-img"><i class="fas fa-map-marked-alt"></i></div>
                 <div class="project-body">
                     <h4>Regional Billing Operations</h4>
-                    <p>Billing and meter reading operations in Karnal, Yamuna Nagar and Jagadhari. Consistent performance & timely delivery.</p>
+                    <p>Billing and meter reading operations in Karnal, Yamuna Nagar and Jagadhari. Consistent performance &amp; timely delivery.</p>
                     <span class="project-tag">OPERATIONAL EXCELLENCE</span>
                 </div>
             </div>
@@ -742,29 +772,29 @@
                 <div class="product-card reveal d1">
                     <div class="product-icon pi-1"><i class="fas fa-utensils"></i></div>
                     <h4>MenuOS</h4>
-                    <p>Smart Kitchen & Menu Management System for Restaurants & Cafeterias.</p>
-                    <a href="https://menuos.in" target="_blank" style="display:inline-block; margin-top:10px; color:var(--orange); font-size:0.85rem; font-weight:600; text-decoration:none;">Visit menuos.in →</a>
+                    <p>Smart Kitchen &amp; Menu Management System for Restaurants &amp; Cafeterias.</p>
+                    <a href="https://menuos.in" target="_blank" rel="noopener noreferrer" class="product-link">Visit menuos.in &rarr;</a>
                 </div>
                 <div class="product-card reveal d2">
                     <div class="product-icon pi-2"><i class="fas fa-flask"></i></div>
                     <h4>SmartLab</h4>
                     <p>AI Powered educational platform that helps teachers teach using Smart Lab Activities.</p>
-                    <a href="https://smart-lab-eta.vercel.app/" target="_blank" style="display:inline-block; margin-top:10px; color:var(--orange); font-size:0.85rem; font-weight:600; text-decoration:none;">Learn more →</a>
+                    <a href="https://smart-lab-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="product-link">Learn more &rarr;</a>
                 </div>
                 <div class="product-card reveal d3">
                     <div class="product-icon pi-3"><i class="fas fa-heartbeat"></i></div>
                     <h4>HealthBook</h4>
-                    <p>Integrated Healthcare Management System for Clinics & Hospitals.</p>
+                    <p>Integrated Healthcare Management System for Clinics &amp; Hospitals.</p>
                 </div>
                 <div class="product-card reveal d1">
                     <div class="product-icon pi-4"><i class="fas fa-brain"></i></div>
                     <h4>AI Operations Tools</h4>
-                    <p>AI-powered analytics, automation & decision support systems.</p>
+                    <p>AI-powered analytics, automation &amp; decision support systems.</p>
                 </div>
                 <div class="product-card reveal d2">
                     <div class="product-icon pi-5"><i class="fas fa-robot"></i></div>
                     <h4>Enterprise Automation</h4>
-                    <p>End-to-end workflow automation & business process digitization.</p>
+                    <p>End-to-end workflow automation &amp; business process digitization.</p>
                 </div>
             </div>
         </section>
@@ -773,7 +803,7 @@
 
 <div class="container">
     <section id="compliance" class="reveal">
-        <h2 class="section-title">Compliance & Certifications</h2>
+        <h2 class="section-title">Compliance &amp; Certifications</h2>
         <div class="compliance-grid">
             <div class="comp-item reveal d1">
                 <div class="comp-circle"><i class="fas fa-file-signature"></i></div>
@@ -813,25 +843,32 @@
             <h4><i class="fas fa-phone-alt"></i> Contact Us</h4>
             <a href="tel:+919812755120">+91 98127 55120</a>
             <a href="mailto:pankajdavid@infiniteindia.net">pankajdavid@infiniteindia.net</a>
-            <a href="https://www.infiniteindia.net" target="_blank">www.infiniteindia.net</a>
+            <a href="https://www.infiniteindia.net" target="_blank" rel="noopener noreferrer">www.infiniteindia.net</a>
         </div>
     </div>
 </section>
 
-<footer class="footer" style="padding:0; background:transparent;">
-    <img src="Footer.png" alt="Infinite India Footer" style="width:100%; display:block;">
+<footer class="footer">
+    <img src="Footer.png" alt="Infinite India Footer" class="footer-img" loading="lazy">
 </footer>
-<div style="background:#070f1a; text-align:center; padding:16px;">
-    <small style="color:rgba(255,255,255,0.5); font-size:0.85rem;">Infinite India IT Services &copy; 2021. All rights reserved.</small>
+<div class="footer-copy">
+    <small>&copy; 2021 Infinite India IT Services. All rights reserved.</small>
 </div>
 
 <script>
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealEls = document.querySelectorAll('.reveal');
+
+    if (prefersReducedMotion) {
+        revealEls.forEach(el => el.classList.add('visible'));
+    } else {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => observer.observe(el));
+    }
 </script>
 
 </body>
